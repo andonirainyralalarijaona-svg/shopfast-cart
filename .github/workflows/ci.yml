@@ -1,0 +1,26 @@
+name: ShopFast CI
+on: 
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+jobs: 
+  build-and-test: 
+    runs-on: ubuntu-latest
+    steps:
+    - name: 1. Récupération du code
+      uses: action/checkout@v4
+    - name: 2. Installation de Python 3.12
+      uses: action/setup-python@v5
+      with: 
+        python-version: '3.12'
+    - name: 3. Installation des dépendances 
+      run: |
+        python -m pip install --upgrade pip
+        pip install pytest flake8
+    - name: 4. Linter avec flake8
+      run: |
+        flake8 cart.py test_cart.py --count --select=E9,F63,F7,F82
+    - name: 5. Lancer les test
+      run: |
+        python -m pytest test_cart.py -v
